@@ -6,12 +6,12 @@ export const cats=[
 ['skin','Skincare','jar','#c99a8a',['Kumkumadi Face Serum','Aloe Gel Moisturiser','Saffron Night Cream','Rosewater Toner']],
 ['body','Body Care','lotion','#8fa36b',['Shea Body Lotion','Cocoa Body Butter','Lavender Body Wash','Coffee Body Scrub']],
 ['cosmetics','Cosmetics','tube','#b5645f',['Beetroot Lip Balm','Kajal Natural Kohl','Tinted Sunscreen SPF 40','Rose Lip Tint']],
-['essentials','Personal Care','bottle','#7a9aa8',['Herbal Hand Wash','Neem Hand Sanitizer','Talc-Free Body Powder','Aloe Shaving Gel']]].map(([id,name,type,color,items])=>({id,name,type,color,items,img:`/images/cat-${id}.svg`}))
+['essentials','Personal Care','bottle','#7a9aa8',['Herbal Hand Wash','Neem Hand Sanitizer','Talc-Free Body Powder','Aloe Shaving Gel']]].map(([id,name,type,color,items])=>({id,name,type,color,items,img:`/fmcg-demo/images/cat-${id}.svg`}))
 const ing=['Aloe vera','Neem','Amla','Coconut oil','Shea butter','Turmeric','Sandalwood','Rose water','Tulsi','Almond oil']
 const today=new Date()
 export const money=n=>'₹'+Number(n).toLocaleString('en-IN')
 export const products=cats.flatMap((c,ci)=>c.items.map((name,i)=>{const n=ci*4+i,price=149+((n*53)%380),id='p'+(n+1);
-return {id,sku:`KX-${c.id.slice(0,3).toUpperCase()}-${100+n}`,name,cat:c.id,type:c.type,color:c.color,price,mrp:Math.round(price*(1.15+(n%4)*.08)),stock:n%9===0?4:20+(n*7)%60,img:`/images/${id}.svg`,
+return {id,sku:`KX-${c.id.slice(0,3).toUpperCase()}-${100+n}`,name,cat:c.id,type:c.type,color:c.color,price,mrp:Math.round(price*(1.15+(n%4)*.08)),stock:n%9===0?4:20+(n*7)%60,img:img:`/fmcg-demo/images/${id}.svg`,
 desc:`${name} is crafted in small batches with plant-based actives and no harsh sulphates, parabens or artificial colour.`,ingredients:[ing[n%10],ing[(n+3)%10],ing[(n+6)%10]],
 benefits:['Gentle on daily use','Dermatologically tested','Cruelty-free'],usage:'Apply a small amount, massage gently and rinse or leave on as directed.',tag:n%5===0?'Best Seller':n%7===0?'New':'',published:true,featured:n%3===0}}))
 const people=['Aarav Nair','Diya Menon','Rohan Iyer','Meera Rao','Kabir Shah','Ananya Das','Vikram Singh','Isha Kapoor','Neha Gupta','Arjun Reddy','Sana Khan','Priya Patel']
