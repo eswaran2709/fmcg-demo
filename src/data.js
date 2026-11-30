@@ -11,7 +11,7 @@ const ing=['Aloe vera','Neem','Amla','Coconut oil','Shea butter','Turmeric','San
 const today=new Date()
 export const money=n=>'₹'+Number(n).toLocaleString('en-IN')
 export const products=cats.flatMap((c,ci)=>c.items.map((name,i)=>{const n=ci*4+i,price=149+((n*53)%380),id='p'+(n+1);
-return {id,sku:`KX-${c.id.slice(0,3).toUpperCase()}-${100+n}`,name,cat:c.id,type:c.type,color:c.color,price,mrp:Math.round(price*(1.15+(n%4)*.08)),stock:n%9===0?4:20+(n*7)%60,img:img:`/fmcg-demo/images/${id}.svg`,
+return {id,sku:`KX-${c.id.slice(0,3).toUpperCase()}-${100+n}`,name,cat:c.id,type:c.type,color:c.color,price,mrp:Math.round(price*(1.15+(n%4)*.08)),stock:n%9===0?4:20+(n*7)%60,img:`/fmcg-demo/images/${id}.svg`,
 desc:`${name} is crafted in small batches with plant-based actives and no harsh sulphates, parabens or artificial colour.`,ingredients:[ing[n%10],ing[(n+3)%10],ing[(n+6)%10]],
 benefits:['Gentle on daily use','Dermatologically tested','Cruelty-free'],usage:'Apply a small amount, massage gently and rinse or leave on as directed.',tag:n%5===0?'Best Seller':n%7===0?'New':'',published:true,featured:n%3===0}}))
 const people=['Aarav Nair','Diya Menon','Rohan Iyer','Meera Rao','Kabir Shah','Ananya Das','Vikram Singh','Isha Kapoor','Neha Gupta','Arjun Reddy','Sana Khan','Priya Patel']
